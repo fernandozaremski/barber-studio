@@ -1,0 +1,25 @@
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".navigation");
+
+menuButton?.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+});
+
+navigation?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+    menuButton?.setAttribute("aria-expanded", "false");
+    menuButton?.setAttribute("aria-label", "Abrir menú");
+  });
+});
+
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
+
+// Número de demostración: sustituir por el WhatsApp real antes de publicar.
+const whatsappNumber = "34600000000";
+document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+  link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hola, quiero reservar una cita en Barber Studio.")}`;
+});
